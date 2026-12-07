@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-01-18 22:52:02.476751",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "datetime",
+  "status",
+  "response_status_code",
+  "logs",
+  "request_url",
+  "request_body",
+  "response_body"
+ ],
+ "fields": [
+  {
+   "fieldname": "datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Date/Time"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Status"
+  },
+  {
+   "fieldname": "response_status_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Response Status Code"
+  },
+  {
+   "fieldname": "logs",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Logs"
+  },
+  {
+   "fieldname": "request_url",
+   "fieldtype": "Small Text",
+   "in_list_view": 0,
+   "label": "Request URL"
+  },
+  {
+   "fieldname": "request_body",
+   "fieldtype": "Long Text",
+   "in_list_view": 0,
+   "label": "Request Body"
+  },
+  {
+   "fieldname": "response_body",
+   "fieldtype": "Long Text",
+   "in_list_view": 0,
+   "label": "Response Body"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-06 15:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "KRA TIMS Integration",
+ "name": "KRA Device Logs",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

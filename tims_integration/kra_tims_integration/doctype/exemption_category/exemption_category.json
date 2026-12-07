@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:exempted_tax_category",
+ "creation": "2025-04-10 17:48:33.998961",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "exempted_tax_category",
+  "hs_code",
+  "section_break_piwr",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "exempted_tax_category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Exempted Tax Category",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "hs_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "HS Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_piwr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-04 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "KRA TIMS Integration",
+ "name": "Exemption Category",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

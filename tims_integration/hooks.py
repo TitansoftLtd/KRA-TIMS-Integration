@@ -4,22 +4,23 @@ app_publisher = "Titansoft Limited"
 app_description = "KRA TIMS Device"
 app_email = "nkubitudouglas@gmail.com"
 app_license = "gpl-3.0"
+app_logo_url = "/assets/tims_integration/images/kra-logo.png"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "tims_integration",
-# 		"logo": "/assets/tims_integration/logo.png",
-# 		"title": "KRA TIMS Integration",
-# 		"route": "/tims_integration",
-# 		"has_permission": "tims_integration.api.permission.has_app_permission",
-# 	}
-# ]
+# Each item in the list is shown as an app on the Apps screen / switcher.
+add_to_apps_screen = [
+	{
+		"name": "tims_integration",
+		"logo": "/assets/tims_integration/images/kra-logo.png",
+		"title": "TIMS",
+		"route": "/app/tims-settings",
+		"has_permission": "tims_integration.utils.app_permission.check_app_permission",
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -159,13 +160,11 @@ app_license = "gpl-3.0"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Company": {
+		"on_update": "tims_integration.kra_tims_integration.doctype.tims_settings.tims_settings.sync_company_kra_pin",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -264,8 +263,6 @@ app_license = "gpl-3.0"
 # auth_hooks = [
 # 	"tims_integration.auth.validate"
 # ]
-
-# on_social_login = "tims_integration.auth.on_social_login"
 
 # Automatically update python controller files with type annotations for this app.
 # export_python_type_annotations = True

@@ -1,0 +1,23 @@
+{
+ "app": "tims_integration",
+ "bg_color": "blue",
+ "creation": "2026-11-06 17:16:23.450419",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "receipt-text",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "TIMS",
+ "link_to": "TIMS",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/tims_integration/images/kra-logo.png",
+ "modified": "2026-11-06 17:25:27.832486",
+ "modified_by": "Administrator",
+ "name": "TIMS",
+ "owner": "Administrator",
+ "parent_icon": "",
+ "restrict_removal": 0,
+ "roles": [],
+ "standard": 1
+}

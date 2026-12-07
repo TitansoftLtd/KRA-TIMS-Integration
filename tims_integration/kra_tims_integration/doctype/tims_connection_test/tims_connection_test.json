@@ -1,0 +1,34 @@
+{
+ "actions": [],
+ "creation": "2026-11-17 19:40:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "tested_on",
+  "tested_by",
+  "result",
+  "response_seconds",
+  "http_status",
+  "details"
+ ],
+ "fields": [
+  {"fieldname": "tested_on", "fieldtype": "Datetime", "in_list_view": 1, "columns": 2, "label": "Tested On", "read_only": 1},
+  {"fieldname": "tested_by", "fieldtype": "Link", "options": "User", "in_list_view": 1, "columns": 2, "label": "Tested By", "read_only": 1},
+  {"fieldname": "result", "fieldtype": "Select", "options": "Passed\nFailed", "in_list_view": 1, "columns": 1, "label": "Result", "read_only": 1},
+  {"fieldname": "response_seconds", "fieldtype": "Float", "precision": "1", "in_list_view": 1, "columns": 1, "label": "Response (s)", "read_only": 1},
+  {"fieldname": "http_status", "fieldtype": "Data", "in_list_view": 1, "columns": 1, "label": "HTTP Status", "read_only": 1},
+  {"fieldname": "details", "fieldtype": "Small Text", "in_list_view": 1, "columns": 3, "label": "Details", "read_only": 1}
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-17 19:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "KRA TIMS Integration",
+ "name": "TIMS Connection Test",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
