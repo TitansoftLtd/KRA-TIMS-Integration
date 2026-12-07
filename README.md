@@ -7,7 +7,7 @@ ERPNext integration with Kenya KRA **TIMS** for fiscal signing of Sales Invoices
 - **Credit and debit notes** are signed against the original invoice's CU number.
 - **KRA Device Logs** on each invoice record every signing attempt.
 - **KRA VAT Report** lists output VAT per invoice and credit note with its CU numbers and signing status.
-- **Sales Invoice (New)** print format with a CU and QR footer.
+- **Sales Invoice TIMS** print format: customer and supplier PINs, items with VAT, and a KRA TIMS box with the CU numbers, signing time and a QR code for KRA verification.
 
 Requires ERPNext.
 
@@ -74,7 +74,7 @@ The screenshots use demo data with placeholder PINs and CU numbers. The device s
 
 ![KRA VAT Report](docs/screenshots/kra-vat-report.png)
 
-**Sales Invoice (New) print format** with the CU details and QR code in the footer:
+**Sales Invoice TIMS print format:** the customer and supplier with their KRA PINs, the items with VAT, and, once the invoice is signed, a KRA TIMS box with the CU numbers, signing time, customer PIN and a QR code that opens the KRA verification page. It uses the Company's default letter head.
 
 ![Sales Invoice print format](docs/screenshots/print-format.png)
 

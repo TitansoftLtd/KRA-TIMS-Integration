@@ -88,10 +88,9 @@ doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
 # ----------
 
 # add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "tims_integration.utils.jinja_methods",
-# 	"filters": "tims_integration.utils.jinja_filters"
-# }
+jinja = {
+	"methods": ["tims_integration.utils.qr_code_generator.get_tims_qr_data_uri"],
+}
 
 # Installation
 # ------------
