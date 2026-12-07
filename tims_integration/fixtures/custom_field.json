@@ -903,7 +903,7 @@
   "link_filters": null,
   "mandatory_depends_on": null,
   "mask": 0,
-  "modified": "2026-11-06 18:15:00.000000",
+  "modified": "2026-12-07 16:45:00.000000",
   "module": "KRA TIMS Integration",
   "no_copy": 0,
   "non_negative": 0,
@@ -928,7 +928,7 @@
   "allow_on_submit": 1,
   "dt": "Sales Invoice",
   "fieldname": "custom_qr_code",
-  "fieldtype": "Data",
+  "fieldtype": "Small Text",
   "label": "QR Code",
   "insert_after": "custom_verify_url",
   "name": "Sales Invoice-custom_qr_code"
