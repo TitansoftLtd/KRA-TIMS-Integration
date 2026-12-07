@@ -32,6 +32,52 @@ Create a **TIMS Settings** record for each Company that signs with KRA:
 
 The invoice PIN is the Company's **Tax ID**, and the sale currency is the Company's **default currency**. Opening invoices are never signed.
 
+### Screenshots
+
+The screenshots use demo data with placeholder PINs and CU numbers. The device screenshots were taken against a local stand-in for a TIMS device.
+
+#### Device signing
+
+**TIMS Settings** with the Device method: the device's Base URL and Access Token, and invoices signed automatically on submit.
+
+![TIMS Settings, Device](docs/screenshots/tims-settings-device.png)
+
+**Test Connection** checks the setup and whether the device answers, without signing anything. Each test is kept in the Test Log.
+
+![TIMS Settings, Connection Test](docs/screenshots/tims-settings-connection-test.png)
+
+**A failed attempt:** when the device can't sign, the invoice stays unsigned and **More Actions > Retry Invoice Signing** sends it again.
+
+![Sales Invoice, Retry Invoice Signing](docs/screenshots/sales-invoice-device-retry.png)
+
+**After the retry:** the TIMS tab holds the CU invoice and serial numbers and signing time from the device, the QR code link, and the signing log with both attempts, the failed one (HTTP 503) and the successful one (HTTP 200).
+
+![Sales Invoice signed by the device](docs/screenshots/sales-invoice-device-signed.png)
+
+#### Manual signing
+
+**TIMS Settings** with the Manual method, for invoices signed on a Type A device outside ERPNext:
+
+![TIMS Settings, Manual](docs/screenshots/tims-settings-manual.png)
+
+**An invoice awaiting KRA details:** a banner prompts for them, and an Accounts Manager enters them from **More Actions > Enter KRA Details**.
+
+![Sales Invoice awaiting KRA details](docs/screenshots/sales-invoice-manual-awaiting.png)
+
+**After the details are entered:** the TIMS tab shows the CU numbers, the KRA verify URL, the QR code link, and a log row recording who entered them.
+
+![Sales Invoice with KRA details entered](docs/screenshots/sales-invoice-manual-signed.png)
+
+#### Reports and printing
+
+**KRA VAT Report:** output VAT per invoice and credit note, with CU numbers and signing status.
+
+![KRA VAT Report](docs/screenshots/kra-vat-report.png)
+
+**Sales Invoice (New) print format** with the CU details and QR code in the footer:
+
+![Sales Invoice print format](docs/screenshots/print-format.png)
+
 ### Contributing
 
 This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
