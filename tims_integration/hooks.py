@@ -53,7 +53,7 @@ add_to_apps_screen = [
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -164,6 +164,12 @@ doc_events = {
 	"Company": {
 		"on_update": "tims_integration.kra_tims_integration.doctype.tims_settings.tims_settings.sync_company_kra_pin",
 	},
+	"Sales Invoice": {
+		"before_save": "tims_integration.customization.sales_invoice.before_save",
+		"validate": "tims_integration.customization.sales_invoice.set_needs_signing",
+		"on_submit": "tims_integration.customization.sales_invoice.on_submit",
+		"before_cancel": "tims_integration.customization.sales_invoice.on_cancel",
+	}
 }
 
 # Scheduled Tasks
@@ -275,4 +281,13 @@ doc_events = {
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+# Fixtures
+# --------
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": {"module": ["in", ["KRA TIMS Integration"]]},
+	},
+]
 
