@@ -9,7 +9,7 @@ frappe.ui.form.on("Sales Invoice", {
 			callback: function (r) {
 				const mode = r.message || {};
 				if (!mode.enabled) return;
-				// Not for KRA (residential tenancy, before the signing start date): no buttons,
+				// Not for KRA (before the signing start date): no buttons,
 				// unless details were already recorded and may need correcting.
 				if (!frm.doc.custom_needs_kra_signing && !frm.doc.custom_invoice_signed) return;
 				if (mode.method === "Manual") {

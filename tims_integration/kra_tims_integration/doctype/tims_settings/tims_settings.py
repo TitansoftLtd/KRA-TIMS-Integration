@@ -68,22 +68,6 @@ def mark_company_invoices(company):
 		where company = %(company)s and docstatus < 2""",
 		{"company": company, "start": start},
 	)
-	unflag_residential(company)
-
-
-def unflag_residential(company=None):
-	"""Residential tenancy invoices are never signed: clear the flag the date rule set."""
-	from tims_integration.customization.sales_invoice import is_residential
-
-	filters = {"custom_needs_kra_signing": 1, "custom_invoice_signed": 0, "docstatus": ["<", 2]}
-	if company:
-		filters["company"] = company
-	n = 0
-	for name in frappe.get_all("Sales Invoice", filters=filters, pluck="name"):
-		if is_residential(frappe.get_doc("Sales Invoice", name)):
-			frappe.db.set_value("Sales Invoice", name, "custom_needs_kra_signing", 0, update_modified=False)
-			n += 1
-	return n
 
 
 def is_manual(company):

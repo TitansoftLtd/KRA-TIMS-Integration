@@ -40,23 +40,10 @@ def set_needs_signing(doc, event=None):
 	"""validate: mark invoices KRA must sign (company on TIMS, dated from its start)."""
 	from tims_integration.kra_tims_integration.doctype.tims_settings.tims_settings import needs_signing
 
-	if is_opening(doc) or is_residential(doc):
+	if is_opening(doc):
 		doc.custom_needs_kra_signing = 0
 		return
 	doc.custom_needs_kra_signing = 1 if needs_signing(doc.company, doc.posting_date) else 0
-
-
-def is_residential(doc):
-	"""Residential tenancy invoices carry no VAT and are not signed with KRA (user,
-	2026-11-19). The rule lives in property_management (lease Agreement Type, else
-	the unit's category); without that app nothing counts as residential."""
-	try:
-		from property_management.property_management.customizations.sales_invoice import (
-			is_residential as pm_is_residential,
-		)
-	except ImportError:
-		return False
-	return bool(pm_is_residential(doc))
 
 
 def is_opening(doc):
@@ -67,7 +54,7 @@ def is_opening(doc):
 
 
 def on_submit(doc, event):
-	if is_opening(doc) or is_residential(doc):
+	if is_opening(doc):
 		return
 	settings = get_tims_settings(doc.company)
 	if settings and settings.get("signing_method") == "Manual":
@@ -157,8 +144,6 @@ def retry_invoice_signing(*args, **kwargs):
 		return {"success": False, "error": "Error: You can only retry signing submitted invoices"}
 	if is_opening(doc):
 		return {"success": False, "error": "Error: Opening invoices are not signed with KRA"}
-	if is_residential(doc):
-		return {"success": False, "error": "Error: Residential tenancy invoices are not signed with KRA"}
 	if doc.get("custom_invoice_signed"):
 		return {"success": False, "error": "Error: This invoice is already signed by KRA"}
 	settings = get_tims_settings(doc.company)
@@ -216,8 +201,6 @@ def record_kra_details(
 		frappe.throw(_("Submit the invoice before entering its KRA details."))
 	if is_opening(doc):
 		frappe.throw(_("Opening invoices are not signed with KRA."))
-	if is_residential(doc):
-		frappe.throw(_("Residential tenancy invoices are not signed with KRA."))
 	settings = get_tims_settings(doc.company)
 	if not settings or not settings.enable_tax_integration or settings.get("signing_method") != "Manual":
 		frappe.throw(
